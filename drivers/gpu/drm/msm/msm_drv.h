@@ -72,6 +72,7 @@ struct msm_file_private {
 
 enum msm_mdp_plane_property {
 	PLANE_PROP_ZPOS,
+	PLANE_PROP_FOD,
 	PLANE_PROP_ALPHA,
 	PLANE_PROP_PREMULTIPLIED,
 	PLANE_PROP_MAX_NUM
