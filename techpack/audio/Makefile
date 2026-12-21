@@ -21,7 +21,7 @@ endif
 ifeq ($(CONFIG_ARCH_LITO), y)
 ifeq ($(PROJECT_NAME),$(filter $(PROJECT_NAME),a42xq a42xuq))
 include $(srctree)/techpack/audio/config/lito_a42.conf
-else ifeq ($(PROJECT_NAME),$(filter $(PROJECT_NAME),a52xq))
+else ifeq ($(CONFIG_SEC_A52XQ_PROJECT),y)
 include $(srctree)/techpack/audio/config/lito_a52.conf
 else ifeq ($(PROJECT_NAME),$(filter $(PROJECT_NAME),m62xq))
 include $(srctree)/techpack/audio/config/lito_m62.conf
@@ -74,7 +74,7 @@ ifeq ($(CONFIG_ARCH_LITO), y)
 ifeq ($(PROJECT_NAME),$(filter $(PROJECT_NAME),a42xq a42xuq))
 LINUXINCLUDE    += \
                 -include $(srctree)/techpack/audio/config/lito_a42.h
-else ifeq ($(PROJECT_NAME),$(filter $(PROJECT_NAME),a52xq))
+else ifeq ($(CONFIG_SEC_A52XQ_PROJECT),y)
 LINUXINCLUDE    += \
                 -include $(srctree)/techpack/audio/config/lito_a52.h
 else ifeq ($(PROJECT_NAME),$(filter $(PROJECT_NAME),m62xq))
