@@ -1,5 +1,6 @@
 # UAPI Header export list
 
+no-export-headers += ion.h
 ifeq ($(wildcard $(srctree)/arch/$(SRCARCH)/include/uapi/asm/a.out.h),)
 no-export-headers += a.out.h
 endif
