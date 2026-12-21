@@ -1,14 +1,4 @@
-ifeq ($(CONFIG_SEC_A42XQ_PROJECT),y)
-else ifeq ($(CONFIG_SEC_A42XUQ_PROJECT),y)
-else ifeq ($(CONFIG_SEC_A52XQ_PROJECT),y)
 dts-dirs += a52/a52xq
-else ifeq ($(CONFIG_SEC_M62XQ_PROJECT),y)
-else ifeq ($(CONFIG_SEC_GTS7XLLITE_PROJECT),y)
-else ifeq ($(CONFIG_SEC_GTS7XLLITEWIFI_PROJECT),y)
-else ifeq ($(CONFIG_SEC_M42XQ_PROJECT),y)
-else ifeq ($(CONFIG_SEC_M52XQ_PROJECT),y)
-else ifeq ($(CONFIG_SEC_M23XQ_PROJECT),y)
-endif
 
 ifeq ($(CONFIG_ARM64),y)
 always          := $(dtb-y)
