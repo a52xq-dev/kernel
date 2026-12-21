@@ -130,13 +130,6 @@ enum sec_param_index {
 	param_index_fiemap_update,
 	param_index_fiemap_result,
 	param_index_window_color,
-#ifdef CONFIG_SEC_QUEST
-	param_index_quest,
-	param_index_quest_ddr_result,
-#endif
-#ifdef CONFIG_SEC_QUEST_BPS_CLASSIFIER
-	param_index_quest_bps_data,
-#endif
 	param_index_VrrStatus,
 #if defined(CONFIG_VIB_STORE_LE_PARAM)
 	param_vib_le_est,
@@ -158,19 +151,6 @@ enum sec_param_index {
 #define CP_MEM_RESERVE_OFF      0
 #define CP_MEM_RESERVE_ON_1     0x4350
 #define CP_MEM_RESERVE_ON_2     0x4D42
-
-#ifdef CONFIG_SEC_QUEST
-/* SEC QUEST region in PARAM partition */
-#define SEC_PARAM_QUEST_OFFSET			(SEC_PARAM_FILE_OFFSET - 0x100000)
-#define SEC_PARAM_QUEST_SIZE				(0x2000) /* 8KB */
-#define SEC_PARAM_QUEST_DDR_RESULT_OFFSET	(SEC_PARAM_QUEST_OFFSET + SEC_PARAM_QUEST_SIZE) /* 8MB + 8KB */
-#endif
-
-#ifdef CONFIG_SEC_QUEST_BPS_CLASSIFIER
-/* SEC QUEST BPS region in PARAM partition */
-#define SEC_PARAM_QUEST_DDR_RESULT_SIZE				(0x2000) /* 8KB */
-#define SEC_PARAM_QUEST_BPS_DATA_OFFSET	(SEC_PARAM_QUEST_DDR_RESULT_OFFSET + SEC_PARAM_QUEST_DDR_RESULT_SIZE) /* 8MB + 8KB + 8KB*/
-#endif
 
 #ifdef CONFIG_SEC_PARAM
 extern bool sec_get_param(enum sec_param_index index, void *value);

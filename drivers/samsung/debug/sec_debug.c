@@ -422,19 +422,6 @@ void sec_debug_update_restart_reason(const char *cmd, const int in_panic,
 			PON_RESTART_REASON_SECURE_CHECK_FAIL,
 			RESTART_REASON_NORMAL, NULL},
 #endif
-#ifdef CONFIG_SEC_QUEST_UEFI_USER
-		{ "user_quefi_quest",
-			PON_RESTART_REASON_QUEST_QUEFI_USER_START,
-			RESTART_REASON_NORMAL, NULL},
-		{ "user_suefi_quest",
-			PON_RESTART_REASON_QUEST_SUEFI_USER_START,
-			RESTART_REASON_NORMAL, NULL},			
-#endif
-#ifdef CONFIG_SEC_QUEST_DDR_SCAN_USER
-		{ "user_dram_test",
-			PON_RESTART_REASON_USER_DRAM_TEST,
-			RESTART_REASON_NORMAL, NULL},
-#endif			
 		{ "multicmd",
 			PON_RESTART_REASON_MULTICMD,
 			RESTART_REASON_NORMAL, NULL},
@@ -626,29 +613,6 @@ struct __upload_cause upload_cause_st[] = {
 	{ "dsps", UPLOAD_CAUSE_DSPS_RST_ERR, SEC_STRNSTR },
 	{ "subsys", UPLOAD_CAUSE_PERIPHERAL_ERR, SEC_STRNCASECMP },
 	{ "SMPL", UPLOAD_CAUSE_SMPL, SEC_STRNSTR },
-#if defined(CONFIG_SEC_QUEST)
-	{ "crypto_test", UPLOAD_CAUSE_QUEST_CRYPTO, SEC_STRNCMP },
-	{ "icache_test", UPLOAD_CAUSE_QUEST_ICACHE, SEC_STRNCMP },
-	{ "ccoherency_test", UPLOAD_CAUSE_QUEST_CACHECOHERENCY, SEC_STRNCMP },
-	{ "suspend_test", UPLOAD_CAUSE_QUEST_SUSPEND, SEC_STRNCMP },
-	{ "vddmin_test", UPLOAD_CAUSE_QUEST_VDDMIN, SEC_STRNCMP },
-	{ "qmesa_ddr_test", UPLOAD_CAUSE_QUEST_QMESADDR, SEC_STRNCMP },
-	{ "qmesa_cache_test", UPLOAD_CAUSE_QUEST_QMESACACHE, SEC_STRNCMP },
-	{ "pmic_test", UPLOAD_CAUSE_QUEST_PMIC, SEC_STRNCMP },
-	{ "ufs_test", UPLOAD_CAUSE_QUEST_UFS, SEC_STRNCMP },
-	{ "sdcard_test", UPLOAD_CAUSE_QUEST_SDCARD, SEC_STRNCMP },
-	{ "sensor_test", UPLOAD_CAUSE_QUEST_SENSOR, SEC_STRNCMP },
-	{ "sensorprobe_test", UPLOAD_CAUSE_QUEST_SENSORPROBE, SEC_STRNCMP },
-	{ "naturescene_test", UPLOAD_CAUSE_QUEST_NATURESCENE, SEC_STRNCMP },
-	{ "a75g_test", UPLOAD_CAUSE_QUEST_A75G, SEC_STRNCMP },
-	{ "q65g_test", UPLOAD_CAUSE_QUEST_Q65G, SEC_STRNCMP },
-	{ "thermal_test", UPLOAD_CAUSE_QUEST_THERMAL, SEC_STRNCMP },
-	{ "qdaf_fail", UPLOAD_CAUSE_QUEST_QDAF_FAIL, SEC_STRNCMP },
-	{ "zip_unzip_test", UPLOAD_CAUSE_QUEST_ZIP_UNZIP, SEC_STRNCMP },
-	{ "quest_fail", UPLOAD_CAUSE_QUEST_FAIL, SEC_STRNCMP },
-	{ "aoss_thermal_diff", UPLOAD_CAUSE_QUEST_AOSSTHERMALDIFF, SEC_STRNCMP },
-	{ "stressapptest_test", UPLOAD_CAUSE_QUEST_STRESSAPPTEST, SEC_STRNCMP },	
-#endif
 };
 
 void sec_debug_upload_cause_str(enum sec_debug_upload_cause_t type,
